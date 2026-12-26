@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Porsi & Biaya Meal Prep Mingguan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header id="header">
+  <nav>
+    <a class="brand" href="#beranda">Dapur Mingguan</a>
+    <a href="#menu">Menu</a>
+    <a href="#belanja">Belanja</a>
+    <div class="dropdown">
+      <button id="ddBtn" aria-expanded="false" aria-controls="ddMenu">Preset & Aksi <span class="arrow">▾</span></button>
+      <div id="ddMenu" class="dd-menu">
+        <button data-aksi="hemat">Auto-fill Hemat</button>
+        <button data-aksi="reset">Reset Minggu</button>
+        <button data-aksi="cetak">Cetak Daftar Belanja</button>
+      </div>
+    </div>
+  </nav>
+  <div id="progress"></div>
+</header>
+
+<main>
+  <section id="beranda" class="hero reveal">
+    <div>
+      <h1>Masak seminggu, hitung sekali.</h1>
+      <p>Atur porsi, pilih menu, lalu bawa daftar belanjanya ke pasar.</p>
+      <div class="stepper">
+        <span>Porsi per makan</span>
+        <button id="minus" aria-label="Kurangi porsi">−</button>
+        <output id="porsi">1</output>
+        <button id="plus" aria-label="Tambah porsi">+</button>
+      </div>
+      <button class="btn" data-aksi="hemat">Auto-fill Hemat</button>
+      <button class="btn ghost" data-aksi="reset">Reset Minggu</button>
+    </div>
+    <div class="struk" aria-live="polite">
+      <span>Estimasi belanja minggu ini</span>
+      <strong id="total">Rp0</strong>
+      <p><span>Jadwal terisi</span><b id="terisi">0 / 21</b></p>
+      <p><span>Rata-rata per porsi</span><b id="rata">Rp0</b></p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2 class="reveal">Rencana menu</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="belanja" class="reveal">
+    <h2>Daftar belanja</h2>
+    <p class="print-only" id="infoCetak"></p>
+    <div id="filter" class="filter"></div>
+    <p id="status"></p>
+    <div id="daftar"></div>
+    <button class="btn" data-aksi="cetak">Cetak Daftar Belanja</button>
+  </section>
+</main>
+<footer>Harga hanya perkiraan. Sesuaikan dengan harga pasar di daerahmu.</footer>
+<script src="script.js"></script>
+</body>
+</html>
