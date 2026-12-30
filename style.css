@@ -41,7 +41,10 @@ h2{font-size:1.7rem;margin-bottom:16px;color:var(--daun)}
 .struk p{display:flex;justify-content:space-between}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.hari{background:#fff;border-radius:14px;padding:16px;border-top:5px solid var(--daun)}
+/* Kartu hari: judul hijau sedikit lebih lebar daripada badan putih */
+.hari{position:relative;isolation:isolate;padding:0 18px 16px}
+.hari::before{content:'';position:absolute;inset:24px 4px 0;background:#fff;border-radius:14px;z-index:-1}
+.hari h3{margin:0 -18px;padding:6px 8px;background:var(--daun);color:#fff;border-radius:14px;text-align:center;font-size:1.75rem;font-weight:800}
 .hari label{display:block;margin-top:10px;font-weight:600;font-size:.9rem}
 .hari select{width:100%;padding:8px;border:1px solid #c5d3c9;border-radius:8px;background:#fff}
 .hari small{color:#5a6b60}
